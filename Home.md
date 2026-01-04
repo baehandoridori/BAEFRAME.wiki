@@ -29,10 +29,13 @@ flowchart TB
         direction TB
         p1["💬 슬랙/메신저"]
         p1_desc["'저번에 말한 그 장면 있잖아...'<br/>맥락이 사라지고 혼란 발생"]
+        
         p2["📧 이메일"]
         p2_desc["'첨부 파일 3번째 영상 02:31 부근'<br/>찾아보는 데만 10분 소요"]
+        
         p3["🎬 직접 리뷰"]
         p3_desc["영상 틀고, 멈추고, 메모하고,<br/>되감고... 집중이 끊기는 반복"]
+        
         p4["💰 Frame.io/SyncSketch"]
         p4_desc["월 $25~50/인<br/>20명 팀 = 연간 $6,000~12,000"]
         
@@ -41,15 +44,18 @@ flowchart TB
         p3 --> p3_desc
         p4 --> p4_desc
     end
-
+    
     subgraph solution["✅ BAEFRAME의 해결책"]
         direction TB
         s1["🎯 정확한 위치"]
         s1_desc["타임라인 + 화면 좌표로<br/>피드백 지점을 정확히 특정"]
+        
         s2["🔗 링크 공유"]
         s2_desc["링크 하나로 즉시 확인<br/>설치 없이 브라우저에서 재생"]
+        
         s3["⏰ 비동기 협업"]
         s3_desc["시간대가 달라도<br/>원하는 때에 피드백 확인"]
+        
         s4["💸 무료"]
         s4_desc["Google Drive 연동<br/>추가 비용 없이 사용"]
         
@@ -58,38 +64,48 @@ flowchart TB
         s3 --> s3_desc
         s4 --> s4_desc
     end
-
+    
     problem --> |"BAEFRAME"| solution
 ```
 
 > 슬랙이나 이메일로 피드백을 주면 **"어떤 영상의 몇 초 부근"**인지 찾는 데만 시간이 걸리고,
 > 직접 대면해서 설명하러 가면 **집중이 끊겨서** 실제 설명 시간보다 더 많은 리소스가 소요되었습니다.
 >
-> **그래서 제가 만들어버리기로 했습니다.**
+> 심지어는 삐쭈님이나 혜원님 불러다가, 영상 틀어놓고 피드백 받을 땐 어땠습니까?! 
+> 영상 틀고, 피드백있으면 멈추고, 슬랙이나 메모장 켜서 메모하고 다시 영상 켜고..
+> 그러다가 단축키 잘못누르면 뒤로갔다가 앞으로갔다가.. **너무 혼란스럽지 않았나요?!?!**
+>
+> **그래서 그냥 긴빠이쳐서 내가 만들어버렸습니다.**
 
 ---
 
 ## 💡 영감을 준 서비스들
 
-<table>
+<p align="center">
+<table align="center">
 <tr>
 <td align="center" width="33%">
+<img src="https://upload.wikimedia.org/wikipedia/commons/thumb/c/c6/Monday_logo.svg/1200px-Monday_logo.svg.png" alt="Monday.com" width="100"/><br/><br/>
 <b>📋 Monday.com</b><br/>
 <sub>직관적인 댓글 시스템과<br/>협업 뷰어 인터페이스</sub>
 </td>
 <td align="center" width="33%">
+<img src="https://upload.wikimedia.org/wikipedia/commons/thumb/c/c2/Frame.io_Logo.svg/1200px-Frame.io_Logo.svg.png" alt="Frame.io" width="100"/><br/><br/>
 <b>🎬 Frame.io</b><br/>
 <sub>타임라인 기반 피드백과<br/>Slack 연동 워크플로우</sub>
 </td>
 <td align="center" width="33%">
+<img src="https://syncsketch.com/wp-content/uploads/2021/03/SyncSketch-Logo-Horizontal.svg" alt="SyncSketch" width="100"/><br/><br/>
 <b>✏️ SyncSketch</b><br/>
 <sub>애니메이션 스튜디오 최적화<br/>실시간 드로잉 피드백</sub>
 </td>
 </tr>
 </table>
+</p>
 
 <p align="center">
-<i>이 서비스들의 장점을 결합하여, <b>무료</b>로 사용할 수 있는 도구를 만들었습니다.</i>
+<i>이 서비스들의 놓치기 아쉬운 부분들을 결합하여 구현했습니다.</i><br/><br/>
+<i>구글 드라이브를 우리 서버로 써서</i> <b>✨ 무료 ✨</b> <i>서버리스로!!</i>
 </p>
 
 ---
@@ -170,9 +186,9 @@ mindmap
 
 ```
 ┌─────────────────────────────────────┐
-│  ▶ advancement  █████████████░░░░  │
-│     00:00 ──────────────────► 00:40 │
-│         🔴    🟡         🟢    🔵   │
+│  ▶ advancement █████████████░░░░   │
+│    00:00 ──────────────────► 00:40 │
+│           🔴   🟡      🟢   🔵     │
 └─────────────────────────────────────┘
 ```
 
@@ -210,25 +226,25 @@ npm start
 
 <table>
 <tr>
-  <td align="center"><b>💻 Frontend</b></td>
-  <td align="center"><b>⚙️ Backend</b></td>
-  <td align="center"><b>☁️ Infrastructure</b></td>
+<td align="center"><b>💻 Frontend</b></td>
+<td align="center"><b>⚙️ Backend</b></td>
+<td align="center"><b>☁️ Infrastructure</b></td>
 </tr>
 <tr>
-  <td>
-    Electron (데스크톱)<br/>
-    React (웹 뷰어)<br/>
-    FFmpeg (비디오 처리)
-  </td>
-  <td>
-    Google Drive API<br/>
-    Firebase Auth<br/>
-    Firestore
-  </td>
-  <td>
-    Vercel (호스팅)<br/>
-    GitHub Actions (CI/CD)
-  </td>
+<td>
+Electron (데스크톱)<br/>
+React (웹 뷰어)<br/>
+FFmpeg (비디오 처리)
+</td>
+<td>
+Google Drive API<br/>
+Firebase Auth<br/>
+Firestore
+</td>
+<td>
+Vercel (호스팅)<br/>
+GitHub Actions (CI/CD)
+</td>
 </tr>
 </table>
 
@@ -301,11 +317,11 @@ npm start
 ---
 
 <p align="center">
-  <b>📽️ 더 나은 애니메이션 제작을 위해, BAEFRAME과 함께하세요!</b>
+<b>📽️ 더 나은 애니메이션 제작을 위해, BAEFRAME과 함께하세요!</b>
 </p>
 
 <p align="center">
-  <a href="https://github.com/baehandoridori/BAEFRAME">⭐ GitHub</a> ·
-  <a href="https://baeframe.vercel.app">🌐 Web Viewer</a> ·
-  <a href="시작하기">🚀 시작하기</a>
+<a href="https://github.com/baehandoridori/BAEFRAME">⭐ GitHub</a> ·
+<a href="https://baeframe.vercel.app">🌐 Web Viewer</a> ·
+<a href="시작하기">🚀 시작하기</a>
 </p>
