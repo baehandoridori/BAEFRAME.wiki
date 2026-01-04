@@ -10,9 +10,9 @@
 </p>
 
 <p align="center">
-  <a href="https://baeframe.vercel.app">🌐 Web Viewer</a> · 
-  <a href="시작하기">🚀 시작하기</a> · 
-  <a href="기능-상세">✨ 기능 상세</a> · 
+  <a href="https://baeframe.vercel.app">🌐 Web Viewer</a> ·
+  <a href="시작하기">🚀 시작하기</a> ·
+  <a href="기능-상세">✨ 기능 상세</a> ·
   <a href="아키텍처">📐 아키텍처</a>
 </p>
 
@@ -29,13 +29,10 @@ flowchart TB
         direction TB
         p1["💬 채팅/메신저"]
         p1_desc["'저번에 말한 그 장면 있잖아...'<br/>맥락이 사라지고 혼란 발생"]
-        
         p2["📧 이메일"]
         p2_desc["'첨부 파일 3번째 영상 02:31 부근'<br/>찾아보는 데만 10분 소요"]
-        
         p3["📞 대면/화상"]
         p3_desc["'지금 화면 공유할게요'<br/>일정 맞추기가 더 큰 일"]
-        
         p4["💰 Frame.io/SyncSketch"]
         p4_desc["월 $25~50/인<br/>20명 팀 = 연간 $6,000~12,000"]
         
@@ -44,18 +41,15 @@ flowchart TB
         p3 --> p3_desc
         p4 --> p4_desc
     end
-    
+
     subgraph solution["✅ BAEFRAME의 해결책"]
         direction TB
         s1["🎯 정확한 위치"]
         s1_desc["타임라인 + 화면 좌표로<br/>피드백 지점을 정확히 특정"]
-        
         s2["🔗 링크 공유"]
         s2_desc["링크 하나로 즉시 확인<br/>설치 없이 브라우저에서 재생"]
-        
         s3["⏰ 비동기 협업"]
         s3_desc["시간대가 달라도<br/>원하는 때에 피드백 확인"]
-        
         s4["💸 무료"]
         s4_desc["Google Drive 연동<br/>추가 비용 없이 사용"]
         
@@ -64,7 +58,7 @@ flowchart TB
         s3 --> s3_desc
         s4 --> s4_desc
     end
-    
+
     problem --> |"BAEFRAME"| solution
 ```
 
@@ -104,44 +98,59 @@ mindmap
 
 ## 🎥 실제 사용 흐름
 
-```mermaid
-%%{init: {'theme': 'neutral'}}%%
-sequenceDiagram
-    participant A as 🎨 애니메이터
-    participant B as 📁 BAEFRAME
-    participant S as 💬 Slack
-    participant D as 👔 감독
+<table>
+<tr>
+<th width="25%" align="center">🎨 애니메이터</th>
+<th width="25%" align="center">📁 BAEFRAME</th>
+<th width="25%" align="center">💬 Slack</th>
+<th width="25%" align="center">👔 감독</th>
+</tr>
+</table>
 
-    A->>B: 영상 출력 완료
-    A->>B: BAEFRAME으로 열기
-    A->>B: 웹 링크 복사
-    A->>S: Slack에 링크 공유
-    S->>D: 감독에게 알림
-    D->>B: 링크 클릭 → 웹/앱에서 확인
-    D->>B: 마커 + 스케치로 피드백
-    D->>S: Slack에 피드백 완료 알림
-    S->>A: 애니메이터에게 알림
-    A->>B: 피드백 확인 후 수정
-```
+| 단계 | 행위자 | 액션 | 설명 |
+|:---:|:---:|:---|:---|
+| 1️⃣ | 🎨 | **영상 출력 완료** | 작업 완료된 영상 준비 |
+| 2️⃣ | 🎨 → 📁 | **BAEFRAME으로 열기** | 앱에서 영상 로드 |
+| 3️⃣ | 🎨 → 📁 | **웹 링크 복사** | 공유 가능한 URL 생성 |
+| 4️⃣ | 🎨 → 💬 | **Slack에 링크 공유** | 팀 채널에 링크 전송 |
+| 5️⃣ | 💬 → 👔 | **감독에게 알림** | Slack 알림 수신 |
+| 6️⃣ | 👔 → 📁 | **링크 클릭 → 확인** | 웹/앱에서 영상 확인 |
+| 7️⃣ | 👔 → 📁 | **마커 + 스케치로 피드백** | 정확한 위치에 피드백 작성 |
+| 8️⃣ | 👔 → 💬 | **피드백 완료 알림** | Slack에 완료 메시지 |
+| 9️⃣ | 💬 → 🎨 | **애니메이터에게 알림** | 피드백 도착 알림 |
+| 🔟 | 🎨 → 📁 | **피드백 확인 후 수정** | 피드백 반영하여 작업 |
+
+---
 
 ### 🖼️ 화면 위 스케치
 
-```mermaid
-%%{init: {'theme': 'neutral'}}%%
-gantt
-    title 타임라인 마커 예시
-    dateFormat X
-    axisFormat %s
+<table>
+<tr>
+<td>
 
-    section 마커
-    🔴 손 위치 수정     :milestone, 5, 0
-    🟡 타이밍 조정      :milestone, 12, 0
-    🟢 궤적 확인        :milestone, 28, 0
-    🔵 표정 개선        :milestone, 35, 0
+**타임라인 마커 예시**
 
-    section 재생
-    재생 구간           :0, 40
+| 시간 | 마커 | 피드백 내용 |
+|:---:|:---:|:---|
+| `00:05` | 🔴 | 손 위치 수정 |
+| `00:12` | 🟡 | 타이밍 조정 |
+| `00:28` | 🟢 | 궤적 확인 |
+| `00:35` | 🔵 | 표정 개선 |
+
+</td>
+<td>
+
 ```
+┌─────────────────────────────────────┐
+│  ▶ advancement  █████████████░░░░  │
+│     00:00 ──────────────────► 00:40 │
+│         🔴    🟡         🟢    🔵   │
+└─────────────────────────────────────┘
+```
+
+</td>
+</tr>
+</table>
 
 영상의 **특정 프레임**에서 직접 그림을 그려 피드백할 수 있습니다. 감독이 원하는 수정 사항을 정확히 전달할 수 있어요.
 
@@ -172,27 +181,27 @@ npm start
 ## 🛠️ 기술 스택
 
 <table>
-  <tr>
-    <td align="center"><b>💻 Frontend</b></td>
-    <td align="center"><b>⚙️ Backend</b></td>
-    <td align="center"><b>☁️ Infrastructure</b></td>
-  </tr>
-  <tr>
-    <td>
-      Electron (데스크톱)<br/>
-      React (웹 뷰어)<br/>
-      FFmpeg (비디오 처리)
-    </td>
-    <td>
-      Google Drive API<br/>
-      Firebase Auth<br/>
-      Firestore
-    </td>
-    <td>
-      Vercel (호스팅)<br/>
-      GitHub Actions (CI/CD)
-    </td>
-  </tr>
+<tr>
+  <td align="center"><b>💻 Frontend</b></td>
+  <td align="center"><b>⚙️ Backend</b></td>
+  <td align="center"><b>☁️ Infrastructure</b></td>
+</tr>
+<tr>
+  <td>
+    Electron (데스크톱)<br/>
+    React (웹 뷰어)<br/>
+    FFmpeg (비디오 처리)
+  </td>
+  <td>
+    Google Drive API<br/>
+    Firebase Auth<br/>
+    Firestore
+  </td>
+  <td>
+    Vercel (호스팅)<br/>
+    GitHub Actions (CI/CD)
+  </td>
+</tr>
 </table>
 
 ---
@@ -208,17 +217,58 @@ npm start
 
 ---
 
-## 🏢 만든 사람들
+<br/>
 
-<table>
-  <tr>
-    <td align="center">
-      <b>스튜디오 장빼쭈</b><br/>
-      <sub>애니메이션 제작 팀</sub><br/>
-      <sub>15~20명이 매일 사용하며 검증</sub>
-    </td>
-  </tr>
-</table>
+<p align="right">
+<sub>━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━</sub>
+</p>
+
+<h2 align="right">🎬 Credits</h2>
+
+<p align="right">
+<b>✦ CREATED BY ✦</b>
+</p>
+
+<p align="right">
+<b><i>스튜디오 장삐쭈</i></b><br/>
+<b>배한솔</b>
+</p>
+
+<br/>
+
+<p align="right">
+<sub>· · · · · · · · · · · · · · · · · · · ·</sub>
+</p>
+
+<p align="right">
+<b>✦ SPECIAL THANKS ✦</b>
+</p>
+
+<p align="right">
+<b>리드 애니메이터</b><br/>
+<i>윤성원</i>
+</p>
+
+<br/>
+
+<p align="right">
+<sub>· · · · · · · · · · · · · · · · · · · ·</sub>
+</p>
+
+<p align="right">
+<b>✦ TESTERS ✦</b>
+</p>
+
+<p align="right">
+<b>PD</b> <i>허혜원</i><br/>
+<b>Animators</b> <i>강선영 · 박정인 · 이혜민</i>
+</p>
+
+<p align="right">
+<sub>━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━</sub>
+</p>
+
+<br/>
 
 ---
 
@@ -227,7 +277,7 @@ npm start
 </p>
 
 <p align="center">
-  <a href="https://github.com/baehandoridori/BAEFRAME">⭐ GitHub</a> · 
-  <a href="https://baeframe.vercel.app">🌐 Web Viewer</a> · 
+  <a href="https://github.com/baehandoridori/BAEFRAME">⭐ GitHub</a> ·
+  <a href="https://baeframe.vercel.app">🌐 Web Viewer</a> ·
   <a href="시작하기">🚀 시작하기</a>
 </p>
