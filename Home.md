@@ -25,14 +25,14 @@
 ```mermaid
 %%{init: {'theme': 'neutral'}}%%
 flowchart TB
-    subgraph problem["❌ 기존 피드백 방식의 문제점"]
+    subgraph problem["❌ 기존 피드백 방식의 문제"]
         direction TB
-        p1["💬 채팅/메신저"]
+        p1["💬 슬랙/메신저"]
         p1_desc["'저번에 말한 그 장면 있잖아...'<br/>맥락이 사라지고 혼란 발생"]
         p2["📧 이메일"]
         p2_desc["'첨부 파일 3번째 영상 02:31 부근'<br/>찾아보는 데만 10분 소요"]
-        p3["📞 대면/화상"]
-        p3_desc["'지금 화면 공유할게요'<br/>일정 맞추기가 더 큰 일"]
+        p3["🎬 직접 리뷰"]
+        p3_desc["영상 틀고, 멈추고, 메모하고,<br/>되감고... 집중이 끊기는 반복"]
         p4["💰 Frame.io/SyncSketch"]
         p4_desc["월 $25~50/인<br/>20명 팀 = 연간 $6,000~12,000"]
         
@@ -62,33 +62,66 @@ flowchart TB
     problem --> |"BAEFRAME"| solution
 ```
 
-> **그래서 우리가 직접 만들기로 했습니다.**
+> 슬랙이나 이메일로 피드백을 주면 **"어떤 영상의 몇 초 부근"**인지 찾는 데만 시간이 걸리고,  
+> 직접 대면해서 설명하러 가면 **집중이 끊겨서** 실제 설명 시간보다 더 많은 리소스가 소요되었습니다.
+>
+> **그래서 제가 만들어버리기로 했습니다.**
 
 ---
 
-## ✨ BAEFRAME의 특별한 점
+## 💡 영감을 준 서비스들
+
+<table>
+<tr>
+<td align="center" width="33%">
+<b>📋 Monday.com</b><br/>
+<sub>직관적인 댓글 시스템과<br/>협업 뷰어 인터페이스</sub>
+</td>
+<td align="center" width="33%">
+<b>🎬 Frame.io</b><br/>
+<sub>타임라인 기반 피드백과<br/>Slack 연동 워크플로우</sub>
+</td>
+<td align="center" width="33%">
+<b>✏️ SyncSketch</b><br/>
+<sub>애니메이션 스튜디오 최적화<br/>실시간 드로잉 피드백</sub>
+</td>
+</tr>
+</table>
+
+<p align="center">
+<i>이 서비스들의 장점을 결합하여, <b>무료</b>로 사용할 수 있는 도구를 만들었습니다.</i>
+</p>
+
+---
+
+## 🌟 왜 BAEFRAME인가?
 
 ```mermaid
-%%{init: {'theme': 'neutral'}}%%
+%%{init: {'theme': 'base', 'themeVariables': { 'primaryColor': '#4A90D9', 'primaryTextColor': '#fff', 'primaryBorderColor': '#2E5A8B', 'lineColor': '#F5A623', 'secondaryColor': '#7B68EE', 'tertiaryColor': '#50C878'}}}%%
 mindmap
-  root((BAEFRAME))
-    💰 비용
+  root((🎬 BAEFRAME))
+    💰 비용 절감
+      ::icon(fa fa-dollar-sign)
       자체 개발
       서버리스 아키텍처
       Google Drive 활용
-    ⚡ 성능
+    ⚡ 빠른 성능
+      ::icon(fa fa-bolt)
       mp4 스트리밍 최적화
       빠른 로딩
       끊김 없는 재생
-    🎯 정확성
+    🎯 정확한 피드백
+      ::icon(fa fa-crosshairs)
       타임라인 마커
       화면 위 스케치
       프레임 단위 피드백
-    🔗 접근성
+    🔗 쉬운 접근
+      ::icon(fa fa-link)
       브라우저 기반
       설치 불필요
       링크만으로 공유
-    🔒 보안
+    🔒 안전한 보안
+      ::icon(fa fa-lock)
       Google OAuth
       팀 단위 권한 관리
       비공개 영상 보호
