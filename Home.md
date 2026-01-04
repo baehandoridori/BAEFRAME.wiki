@@ -62,11 +62,10 @@ flowchart TB
     problem --> |"BAEFRAME"| solution
 ```
 
-> 슬랙이나 이메일로 피드백을 주면 **"어떤 영상의 몇 초 부근"**인지 찾는 데만 시간이 걸리고,  
+> 슬랙이나 이메일로 피드백을 주면 **"어떤 영상의 몇 초 부근"**인지 찾는 데만 시간이 걸리고,
 > 직접 대면해서 설명하러 가면 **집중이 끊겨서** 실제 설명 시간보다 더 많은 리소스가 소요되었습니다.
-> 그뿐입니까? 삐쭈님 불러다가 혜원님 불러다가 세워놓고 영상 틀면 틀었다가 멈췄다가 슬랙이나 메모장 켜서 메모하고 다시 재생하다가 키 잘못 누르면 뒤로가고 다시 반복하고....
 >
-> **그래서 제가 그냥 있는 서비스 아이디어 긴빠이쳐서 만들어버리기로 했습니다.**
+> **그래서 제가 만들어버리기로 했습니다.**
 
 ---
 
@@ -98,31 +97,26 @@ flowchart TB
 ## 🌟 왜 BAEFRAME인가?
 
 ```mermaid
-%%{init: {'theme': 'base', 'themeVariables': { 'primaryColor': '#4A90D9', 'primaryTextColor': '#fff', 'primaryBorderColor': '#2E5A8B', 'lineColor': '#F5A623', 'secondaryColor': '#7B68EE', 'tertiaryColor': '#50C878'}}}%%
+%%{init: {'theme': 'base', 'themeVariables': { 'primaryColor': '#FF6B6B', 'primaryTextColor': '#1a1a2e', 'primaryBorderColor': '#ee5a5a', 'lineColor': '#4ECDC4', 'secondaryColor': '#45B7D1', 'tertiaryColor': '#96CEB4', 'background': '#0d1117', 'mainBkg': '#0d1117', 'nodeBorder': '#4ECDC4', 'clusterBkg': '#161b22'}}}%%
 mindmap
   root((🎬 BAEFRAME))
-    💰 비용 절감
-      ::icon(fa fa-dollar-sign)
+    ))💰 비용 절감((
       자체 개발
       서버리스 아키텍처
       Google Drive 활용
-    ⚡ 빠른 성능
-      ::icon(fa fa-bolt)
+    ))⚡ 빠른 성능((
       mp4 스트리밍 최적화
       빠른 로딩
       끊김 없는 재생
-    🎯 정확한 피드백
-      ::icon(fa fa-crosshairs)
+    ))🎯 정확한 피드백((
       타임라인 마커
       화면 위 스케치
       프레임 단위 피드백
-    🔗 쉬운 접근
-      ::icon(fa fa-link)
+    ))🔗 쉬운 접근((
       브라우저 기반
       설치 불필요
       링크만으로 공유
-    🔒 안전한 보안
-      ::icon(fa fa-lock)
+    ))🔒 안전한 보안((
       Google OAuth
       팀 단위 권한 관리
       비공개 영상 보호
