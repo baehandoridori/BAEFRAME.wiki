@@ -10,43 +10,63 @@
 </p>
 
 <p align="center">
-  <a href="https://baeframe.vercel.app">🌐 Web Viewer</a> ·
-  <a href="시작하기">🚀 시작하기</a> ·
-  <a href="기능-상세">✨ 기능 상세</a> ·
-  <a href="아키텍처">🔧 아키텍처</a>
-</p>
-
-<p align="center">
-  <img src="https://img.shields.io/badge/Electron-28.0.0-47848F?logo=electron" alt="Electron"/>
-  <img src="https://img.shields.io/badge/mpv-Player-6C50FF" alt="mpv"/>
-  <img src="https://img.shields.io/badge/License-MIT-green" alt="License"/>
-  <img src="https://img.shields.io/badge/Status-Active%20Development-brightgreen" alt="Status"/>
+  <a href="https://baeframe.vercel.app">🌐 Web Viewer</a> · 
+  <a href="시작하기">🚀 시작하기</a> · 
+  <a href="기능-상세">✨ 기능 상세</a> · 
+  <a href="아키텍처">📐 아키텍처</a>
 </p>
 
 ---
 
-## 🌟 프로젝트 소개
+## 🤔 왜 BAEFRAME을 만들었나요?
 
-### 왜 BAEFRAME을 만들었나요?
+애니메이션 제작 현장에서는 매일 수많은 피드백이 오갑니다. 하지만 기존 방식들에는 명확한 한계가 있었습니다.
 
-[**스튜디오 장삐쭈**](https://www.youtube.com/@Jangbbijju)는 15~20명 규모의 애니메이션 제작 팀입니다. 매일같이 수십 개의 영상 컷에 대한 피드백이 오가지만, 기존 방식에는 많은 한계가 있었습니다.
-
+```mermaid
+%%{init: {'theme': 'neutral'}}%%
+flowchart TB
+    subgraph problem["❌ 기존 피드백 방식의 문제점"]
+        direction TB
+        p1["💬 채팅/메신저"]
+        p1_desc["'저번에 말한 그 장면 있잖아...'<br/>맥락이 사라지고 혼란 발생"]
+        
+        p2["📧 이메일"]
+        p2_desc["'첨부 파일 3번째 영상 02:31 부근'<br/>찾아보는 데만 10분 소요"]
+        
+        p3["📞 대면/화상"]
+        p3_desc["'지금 화면 공유할게요'<br/>일정 맞추기가 더 큰 일"]
+        
+        p4["💰 Frame.io/SyncSketch"]
+        p4_desc["월 $25~50/인<br/>20명 팀 = 연간 $6,000~12,000"]
+        
+        p1 --> p1_desc
+        p2 --> p2_desc
+        p3 --> p3_desc
+        p4 --> p4_desc
+    end
+    
+    subgraph solution["✅ BAEFRAME의 해결책"]
+        direction TB
+        s1["🎯 정확한 위치"]
+        s1_desc["타임라인 + 화면 좌표로<br/>피드백 지점을 정확히 특정"]
+        
+        s2["🔗 링크 공유"]
+        s2_desc["링크 하나로 즉시 확인<br/>설치 없이 브라우저에서 재생"]
+        
+        s3["⏰ 비동기 협업"]
+        s3_desc["시간대가 달라도<br/>원하는 때에 피드백 확인"]
+        
+        s4["💸 무료"]
+        s4_desc["Google Drive 연동<br/>추가 비용 없이 사용"]
+        
+        s1 --> s1_desc
+        s2 --> s2_desc
+        s3 --> s3_desc
+        s4 --> s4_desc
+    end
+    
+    problem --> |"BAEFRAME"| solution
 ```
-┌─────────────────────────────────────────────────────────────────┐
-│                     😫 기존 방식의 문제점                          │
-├─────────────────────────────────────────────────────────────────┤
-│                                                                 │
-│   💬 "야, 3컷에서 팔이 이상해"                                    │
-│   ❓ "어디요?"                                                    │
-│   💬 "3컷... 거기 있잖아... 캐릭터가 뛰는 장면"                    │
-│   🚶 감독이 자리까지 걸어감                                       │
-│   👆 "이거! 여기서 팔 궤적이..."                                   │
-│                                                                 │
-│   → 집중도 끊김, 시간 낭비, 반복되는 비효율                        │
-└─────────────────────────────────────────────────────────────────┘
-```
-
-Frame.io나 SyncSketch 같은 훌륭한 도구들이 있지만, 비용 문제와 우리 팀 워크플로우에 맞지 않는 점이 아쉬웠습니다.
 
 > **그래서 우리가 직접 만들기로 했습니다.**
 
@@ -55,6 +75,7 @@ Frame.io나 SyncSketch 같은 훌륭한 도구들이 있지만, 비용 문제와
 ## ✨ BAEFRAME의 특별한 점
 
 ```mermaid
+%%{init: {'theme': 'neutral'}}%%
 mindmap
   root((BAEFRAME))
     💰 비용
@@ -62,83 +83,67 @@ mindmap
       서버리스 아키텍처
       Google Drive 활용
     ⚡ 성능
-      로컬 파일 즉시 재생
-      1~2GB 대용량 지원
-      프레임 단위 탐색
-    🎯 워크플로우
-      Slack 원클릭 공유
-      팀 환경에 최적화
-      지속적 피드백 반영
-    📱 접근성
-      데스크톱 앱
-      웹 뷰어
-      모바일 지원
+      mp4 스트리밍 최적화
+      빠른 로딩
+      끊김 없는 재생
+    🎯 정확성
+      타임라인 마커
+      화면 위 스케치
+      프레임 단위 피드백
+    🔗 접근성
+      브라우저 기반
+      설치 불필요
+      링크만으로 공유
+    🔒 보안
+      Google OAuth
+      팀 단위 권한 관리
+      비공개 영상 보호
 ```
-
-### 💡 핵심 가치
-
-| 가치 | 기존 도구 | BAEFRAME |
-|:---:|:---:|:---:|
-| **💰 비용** | 월 $15~49/인 | **무료** |
-| **🎬 대용량 파일** | 업로드 대기 | **즉시 재생** |
-| **🔧 커스터마이징** | 제한적 | **완전 자유** |
-| **💬 팀 연동** | 별도 설정 | **Slack 원클릭** |
 
 ---
 
-## 🎯 핵심 기능
-
-### 📍 타임라인 마커 시스템
-
-영상의 정확한 프레임에 마커를 찍고 코멘트를 남깁니다.
+## 🎥 실제 사용 흐름
 
 ```mermaid
+%%{init: {'theme': 'neutral'}}%%
+sequenceDiagram
+    participant A as 🎨 애니메이터
+    participant B as 📁 BAEFRAME
+    participant S as 💬 Slack
+    participant D as 👔 감독
+
+    A->>B: 영상 출력 완료
+    A->>B: BAEFRAME으로 열기
+    A->>B: 웹 링크 복사
+    A->>S: Slack에 링크 공유
+    S->>D: 감독에게 알림
+    D->>B: 링크 클릭 → 웹/앱에서 확인
+    D->>B: 마커 + 스케치로 피드백
+    D->>S: Slack에 피드백 완료 알림
+    S->>A: 애니메이터에게 알림
+    A->>B: 피드백 확인 후 수정
+```
+
+### 🖼️ 화면 위 스케치
+
+```mermaid
+%%{init: {'theme': 'neutral'}}%%
 gantt
     title 타임라인 마커 예시
     dateFormat X
     axisFormat %s
 
     section 마커
-    🔴 손 위치 수정    :milestone, 5, 0
-    🟡 타이밍 조정     :milestone, 12, 0
-    🟢 궤적 확인       :milestone, 28, 0
-    🔵 표정 개선       :milestone, 35, 0
-    
+    🔴 손 위치 수정     :milestone, 5, 0
+    🟡 타이밍 조정      :milestone, 12, 0
+    🟢 궤적 확인        :milestone, 28, 0
+    🔵 표정 개선        :milestone, 35, 0
+
     section 재생
-    재생 구간         :0, 40
+    재생 구간           :0, 40
 ```
 
-### 🎨 화면 위 스케치
-
-영상 위에 직접 그림을 그려 **수정 포인트를 명확하게** 전달합니다.
-
-- ✏️ **펜 도구**: 자유로운 드로잉
-- ➡️ **화살표**: 방향 및 움직임 표시  
-- 🎨 **색상 팔레트**: 빨강, 노랑, 초록, 파랑, 흰색
-- 📐 **프레임별 저장**: 각 프레임에 독립적으로 저장
-
-### 🔗 Slack 원클릭 공유
-
-`baeframe://` 프로토콜로 링크 클릭만으로 바로 해당 영상의 해당 프레임으로 이동합니다.
-
-```mermaid
-sequenceDiagram
-    participant 감독
-    participant Slack
-    participant 애니메이터
-    
-    감독->>감독: BAEFRAME에서 링크 복사
-    감독->>Slack: 📎 baeframe://경로/영상.mp4
-    Slack->>애니메이터: 알림
-    애니메이터->>애니메이터: 링크 클릭
-    Note over 애니메이터: BAEFRAME 자동 실행<br/>해당 영상 로드
-```
-
-### 🌐 웹 뷰어 & 모바일 지원
-
-앱 설치 없이 **브라우저에서 바로 확인**할 수 있습니다.
-
-👉 **[baeframe.vercel.app](https://baeframe.vercel.app)** 에서 지금 바로 체험해보세요!
+영상의 **특정 프레임**에서 직접 그림을 그려 피드백할 수 있습니다. 감독이 원하는 수정 사항을 정확히 전달할 수 있어요.
 
 ---
 
@@ -158,70 +163,57 @@ npm install
 npm start
 ```
 
-### 웹 뷰어 (설치 없이)
+### 또는 웹에서 바로 사용
 
-1. [baeframe.vercel.app](https://baeframe.vercel.app) 접속
-2. Google Drive 영상 URL 입력
-3. 바로 리뷰 시작! 🎉
-
----
-
-## 📚 문서 목차
-
-| 📄 페이지 | 📝 설명 |
-|:---|:---|
-| [🏠 **Home**](Home) | 프로젝트 소개 (현재 페이지) |
-| [🚀 **시작하기**](시작하기) | 설치 방법, 기본 사용법, 단축키 |
-| [✨ **기능 상세**](기능-상세) | 모든 기능 상세 설명 |
-| [🌐 **웹 뷰어**](웹-뷰어) | 웹 뷰어 사용법, Google Drive 연동 |
-| [🔧 **아키텍처**](아키텍처) | 기술 스택, 동작 원리, 폴더 구조 |
-
----
-
-## 🎬 실제 워크플로우
-
-### 시나리오: 원격 피드백
-
-```mermaid
-sequenceDiagram
-    autonumber
-    participant 🎨 애니메이터
-    participant 💬 Slack
-    participant 🎬 감독
-    
-    🎨 애니메이터->>🎨 애니메이터: 영상 출력 완료
-    🎨 애니메이터->>🎨 애니메이터: BAEFRAME으로 열기
-    🎨 애니메이터->>🎨 애니메이터: "웹 링크 복사"
-    🎨 애니메이터->>💬 Slack: 링크 공유
-    💬 Slack->>🎬 감독: 알림
-    🎬 감독->>🎬 감독: 링크 클릭 → 웹/앱에서 확인
-    🎬 감독->>🎬 감독: 마커 + 스케치로 피드백
-    🎬 감독->>💬 Slack: 피드백 완료 알림
-    💬 Slack->>🎨 애니메이터: 알림
-    🎨 애니메이터->>🎨 애니메이터: 피드백 확인 후 수정
-```
+**[baeframe.vercel.app](https://baeframe.vercel.app)** 에서 지금 바로 체험해보세요!
 
 ---
 
 ## 🛠️ 기술 스택
 
-| 구성 요소 | 기술 | 설명 |
-|:---|:---|:---|
-| **앱 프레임워크** | Electron 28+ | 데스크톱 앱 |
-| **비디오 플레이어** | mpv | MOV/PNG 시퀀스 지원 |
-| **UI** | Vanilla JS + Canvas | 의존성 최소화 |
-| **데이터 저장** | `.bframe` JSON | 리뷰 데이터 파일 |
-| **클라우드** | Google Drive API | 서버리스 동기화 |
-| **웹 뷰어** | Vercel | 정적 호스팅 |
+<table>
+  <tr>
+    <td align="center"><b>💻 Frontend</b></td>
+    <td align="center"><b>⚙️ Backend</b></td>
+    <td align="center"><b>☁️ Infrastructure</b></td>
+  </tr>
+  <tr>
+    <td>
+      Electron (데스크톱)<br/>
+      React (웹 뷰어)<br/>
+      FFmpeg (비디오 처리)
+    </td>
+    <td>
+      Google Drive API<br/>
+      Firebase Auth<br/>
+      Firestore
+    </td>
+    <td>
+      Vercel (호스팅)<br/>
+      GitHub Actions (CI/CD)
+    </td>
+  </tr>
+</table>
 
 ---
 
-## 👥 만든 사람들
+## 📚 문서 목차
+
+| 페이지 | 설명 |
+|--------|------|
+| [🚀 시작하기](시작하기) | 설치 및 초기 설정 가이드 |
+| [✨ 기능 상세](기능-상세) | 주요 기능 상세 설명 |
+| [🌐 웹 뷰어](웹-뷰어) | 브라우저 기반 뷰어 사용법 |
+| [📐 아키텍처](아키텍처) | 시스템 구조 및 기술 설계 |
+
+---
+
+## 🏢 만든 사람들
 
 <table>
   <tr>
     <td align="center">
-      <b>스튜디오 장삐쭈</b><br/>
+      <b>스튜디오 장빼쭈</b><br/>
       <sub>애니메이션 제작 팀</sub><br/>
       <sub>15~20명이 매일 사용하며 검증</sub>
     </td>
@@ -231,11 +223,11 @@ sequenceDiagram
 ---
 
 <p align="center">
-  <b>🎬 더 나은 애니메이션 제작을 위해, BAEFRAME과 함께하세요!</b>
+  <b>📽️ 더 나은 애니메이션 제작을 위해, BAEFRAME과 함께하세요!</b>
 </p>
 
 <p align="center">
-  <a href="https://github.com/baehandoridori/BAEFRAME">⭐ GitHub</a> ·
-  <a href="https://baeframe.vercel.app">🌐 Web Viewer</a> ·
+  <a href="https://github.com/baehandoridori/BAEFRAME">⭐ GitHub</a> · 
+  <a href="https://baeframe.vercel.app">🌐 Web Viewer</a> · 
   <a href="시작하기">🚀 시작하기</a>
 </p>
