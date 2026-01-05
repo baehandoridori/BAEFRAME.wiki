@@ -142,27 +142,51 @@ mindmap
 
 ## 🎥 실제 사용 흐름
 
-<table>
-<tr>
-<th width="25%" align="center">🎨 애니메이터</th>
-<th width="25%" align="center">📁 BAEFRAME</th>
-<th width="25%" align="center">💬 Slack</th>
-<th width="25%" align="center">👔 감독</th>
-</tr>
-</table>
+### 📤 Case 1: 비동기 피드백 (링크 공유)
 
-| 단계 | 행위자 | 액션 | 설명 |
-|:---:|:---:|:---|:---|
-| 1️⃣ | 🎨 | **영상 출력 완료** | 작업 완료된 영상 준비 |
-| 2️⃣ | 🎨 → 📁 | **BAEFRAME으로 열기** | 앱에서 영상 로드 |
-| 3️⃣ | 🎨 → 📁 | **웹 링크 복사** | 공유 가능한 URL 생성 |
-| 4️⃣ | 🎨 → 💬 | **Slack에 링크 공유** | 팀 채널에 링크 전송 |
-| 5️⃣ | 💬 → 👔 | **감독에게 알림** | Slack 알림 수신 |
-| 6️⃣ | 👔 → 📁 | **링크 클릭 → 확인** | 웹/앱에서 영상 확인 |
-| 7️⃣ | 👔 → 📁 | **마커 + 스케치로 피드백** | 정확한 위치에 피드백 작성 |
-| 8️⃣ | 👔 → 💬 | **피드백 완료 알림** | Slack에 완료 메시지 |
-| 9️⃣ | 💬 → 🎨 | **애니메이터에게 알림** | 피드백 도착 알림 |
-| 🔟 | 🎨 → 📁 | **피드백 확인 후 수정** | 피드백 반영하여 작업 |
+```mermaid
+%%{init: {'theme': 'base', 'themeVariables': { 'primaryColor': '#4ECDC4', 'primaryTextColor': '#ffffff', 'primaryBorderColor': '#3dbdb5', 'lineColor': '#FF6B6B', 'secondaryColor': '#45B7D1', 'tertiaryColor': '#96CEB4', 'actorTextColor': '#ffffff', 'actorBkg': '#2d333b', 'actorBorder': '#4ECDC4', 'signalColor': '#e6edf3', 'signalTextColor': '#e6edf3', 'noteBkgColor': '#3fb950', 'noteTextColor': '#1a1a2e', 'noteBorderColor': '#3fb950'}}}%%
+sequenceDiagram
+    participant R as 🎨 리뷰어
+    participant B as 📁 BAEFRAME
+    participant A as 🖌️ 작업자
+
+    R->>B: 영상 열고 피드백 작성
+    Note over R,B: 코멘트 + 그리기 📝🎨
+    R->>B: 링크 복사 → Slack 공유
+    B-->>A: 링크 클릭으로 바로 확인
+    A->>B: 피드백 보며 수정 작업
+    A->>B: 새 버전 업로드
+    Note over B: 버전 관리로 자동 연결 🔄
+    B-->>R: 새 버전 확인 & 추가 피드백
+```
+
+> **원격 협업에 최적화!** 시간/장소 상관없이 정확한 피드백 전달
+
+---
+
+### 🪑 Case 2: 자리에서 실시간 피드백
+
+```mermaid
+%%{init: {'theme': 'base', 'themeVariables': { 'primaryColor': '#FF6B6B', 'primaryTextColor': '#ffffff', 'primaryBorderColor': '#ee5a5a', 'lineColor': '#4ECDC4', 'secondaryColor': '#45B7D1', 'tertiaryColor': '#96CEB4', 'actorTextColor': '#ffffff', 'actorBkg': '#2d333b', 'actorBorder': '#FF6B6B', 'signalColor': '#e6edf3', 'signalTextColor': '#e6edf3', 'noteBkgColor': '#f0883e', 'noteTextColor': '#1a1a2e', 'noteBorderColor': '#f0883e'}}}%%
+sequenceDiagram
+    participant R as 🎨 리뷰어
+    participant B as 📁 BAEFRAME
+    participant A as 🖌️ 작업자
+
+    R->>A: 자리로 가서 피드백 시작
+    R->>B: BAEFRAME으로 영상 열기
+    
+    loop 피드백 세션
+        R->>B: 말하면서 바로 마커 + 그리기
+        Note over R,B: 즉각적으로 영상에 기록 ⚡
+    end
+    
+    R-->>A: 피드백 완료!
+    A->>B: 기록된 피드백 보며 수정
+```
+
+> **자리 피드백의 혼란 해결!** 말하는 동시에 기록, 나중에 다시 볼 필요 없음
 
 ---
 
@@ -196,7 +220,7 @@ mindmap
 </tr>
 </table>
 
-영상의 **특정 프레임**에서 직접 그림을 그려 피드백할 수 있습니다. 감독이 원하는 수정 사항을 정확히 전달할 수 있어요.
+영상의 **특정 프레임**에서 직접 그림을 그려 피드백할 수 있습니다. 원하는 수정 사항을 정확히 전달할 수 있어요.
 
 ---
 
